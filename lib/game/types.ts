@@ -25,6 +25,7 @@ export type VoidShard = {
 export type Star = { x: number; y: number };
 export type Pop = { x: number; y: number; life: number };
 
+/** Estado completo de una partida. Lo muta `stepWorld`; React no lo posee. */
 export type World = {
   width: number;
   height: number;
@@ -36,38 +37,39 @@ export type World = {
   photons: Photon[];
   voids: VoidShard[];
   pops: Pop[];
-  stars: Star[]; // superestrellas recogibles
-  star: number; // s restantes de invencibilidad (0 = sin efecto)
-  nextStarAt: number; // umbral de elapsed para la próxima superestrella
+  stars: Star[]; // superestrellas en el mapa (aún no recogidas)
+  star: number; // s de invencibilidad restantes (0 = off)
+  nextStarAt: number; // `elapsed` en el que spawnea la siguiente
   scrollSpeed: number;
-  elapsed: number;
+  elapsed: number; // s de partida (solo sube en `playing`)
   score: number;
-  combo: number; // racha de fotones consecutivos (resetea al golpe)
+  combo: number; // racha de fotones (se resetea al golpe)
   lives: number;
-  invuln: number; // s de invulnerabilidad tras un golpe
+  invuln: number; // s de invulnerabilidad post-golpe
   shake: number; // px de screen shake actual
   freeze: number; // s de freeze-frame restante
-  deadFor: number; // s desde la muerte (puerta para reiniciar)
-  nextPhotonAt: number; // umbral de elapsed para la próxima tanda de fotones
-  nextVoidAt: number; // umbral de elapsed para el próximo vacío
+  deadFor: number; // s desde la muerte (gracia antes de reiniciar)
+  nextPhotonAt: number;
+  nextVoidAt: number;
   reducedMotion: boolean;
-  assist: boolean; // Modo Asistencia activo
-  photonCollected: boolean; // se recogió un fotón este frame (SFX de recogida)
-  starPicked: boolean; // señales para el SFX (las consume el frame loop)
+  assist: boolean; // Modo Asistencia
+  // Flags de un frame: el loop de GameMode las consume para SFX y las pone a false.
+  photonCollected: boolean;
+  starPicked: boolean;
   smashed: boolean;
-  nearMiss: boolean; // señal de roce (la consume el frame loop para el SFX)
-  bgTime: number; // s acumulados para animar el fondo (también en intro/dead)
-  scrollX: number; // px de scroll acumulado (fondos con desplazamiento)
-  stage: number; // nivel actual (sube al alcanzar ciertas puntuaciones)
-  prevStage: number; // nivel anterior (para la transición de color)
-  stageT: number; // 0..1 progreso de la transición entre niveles (1 = completada)
+  nearMiss: boolean;
+  bgTime: number; // s para animar fondos (también en intro/dead)
+  scrollX: number; // scroll acumulado (parallax / grid / waves)
+  stage: number;
+  prevStage: number;
+  stageT: number; // 0..1 wipe entre niveles (1 = estable)
 };
 
 export type BgAnim = "dots" | "streaks" | "embers" | "grid" | "waves";
 
 export type Palette = {
   bg: string;
-  accent: string; // amarillo de marca (#facc15)
+  accent: string; // naranja de marca (#FB8B01)
   dot: string; // campo de fondo
   tint: string; // color de las animaciones de fondo y de los bordes especiales
   danger: string; // relleno del vacío

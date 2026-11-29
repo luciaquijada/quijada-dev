@@ -25,7 +25,6 @@ function focusHeading(id: string | null) {
 }
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t } = useLanguage();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -46,13 +45,22 @@ export default function Navbar() {
     setIsMobileMenuOpen(false);
   };
 
+  // Estilo scrolled vía classList: evita re-render React (y Framer) en cada scroll.
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const surface = document.querySelector(".nav-surface");
+    if (!(surface instanceof HTMLElement)) return;
+
+    let scrolled = false;
+    const sync = () => {
+      const next = window.scrollY > 50;
+      if (next === scrolled) return;
+      scrolled = next;
+      surface.classList.toggle("nav-scrolled", next);
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
   }, []);
 
   useEffect(() => {
@@ -160,11 +168,7 @@ export default function Navbar() {
       >
         <nav
           aria-label={t("nav.ariaLabel")}
-          className={`flex items-center gap-1 rounded-full border px-2 py-2 transition-all duration-500 ${
-            isScrolled
-              ? "border-stone-200 bg-white/80 shadow-lg shadow-stone-900/5 backdrop-blur-md dark:border-stone-800 dark:bg-black/80 dark:shadow-black/20"
-              : "border-stone-200/50 bg-white/50 backdrop-blur-sm dark:border-stone-800/50 dark:bg-black/50"
-          }`}
+          className="nav-surface flex items-center gap-1 rounded-full border border-stone-200/50 bg-white/70 px-2 py-2 dark:border-stone-800/50 dark:bg-black/70"
         >
           <ul className="hidden items-center gap-1 md:flex">
             {navItems.map((item, index) => (
@@ -230,7 +234,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-stone-50/95 backdrop-blur-sm dark:bg-black/95 md:hidden"
+            className="fixed inset-0 z-40 bg-stone-50/98 dark:bg-black/98 md:hidden"
           >
             <div className="flex h-full flex-col items-center justify-center gap-8">
               <ul className="flex flex-col items-center gap-8">

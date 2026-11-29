@@ -59,11 +59,11 @@ export default function Projects() {
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-yellow-400/0 via-yellow-400/0 to-yellow-400/0 opacity-0 transition-opacity duration-300 group-hover:from-yellow-400/[0.05] group-hover:via-transparent group-hover:to-transparent group-hover:opacity-100 group-focus-within:from-yellow-400/[0.05] group-focus-within:opacity-100"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-violet/0 via-brand-magenta/0 to-brand-orange/0 opacity-0 transition-opacity duration-300 group-hover:from-brand-violet/[0.07] group-hover:via-brand-magenta/[0.04] group-hover:to-transparent group-hover:opacity-100 group-focus-within:from-brand-violet/[0.07] group-focus-within:opacity-100"
               />
               <div
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 top-0 w-1 origin-bottom scale-y-0 rounded-r-full bg-yellow-400 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-within:scale-y-100"
+                className="absolute bottom-0 left-0 top-0 w-1 origin-bottom scale-y-0 rounded-r-full bg-brand-gradient transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-within:scale-y-100"
               />
 
               <div className="relative flex flex-col gap-4 sm:gap-6">

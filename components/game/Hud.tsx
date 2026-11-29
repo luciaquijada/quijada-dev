@@ -1,15 +1,18 @@
 "use client";
 
+/**
+ * HUD en pantalla durante `playing`:
+ * puntuación, ×combo (>1), barra de superestrella, aviso de nivel y pips de vida.
+ * Se actualiza vía HudHost (~11 Hz), no en cada frame del canvas.
+ */
 import { m } from "framer-motion";
 import { Star } from "lucide-react";
 import { useLanguage } from "@/components/LanguageProvider";
 
-const ACCENT = "#facc15";
+const ACCENT = "#FB8B01";
 const STAR_DURATION = 15; // = GAME.starDuration
 const STAR_WARN = 3; // = GAME.starWarn
 
-// HUD mínimo durante el juego: puntuación (centro-arriba), multiplicador de
-// combo (solo cuando es >1) y pips de vida (solo cuando hay más de una).
 export default function Hud({
   score,
   mult,
@@ -56,13 +59,13 @@ export default function Hud({
             star < STAR_WARN ? "animate-pulse" : ""
           }`}
         >
-          <Star className="h-4 w-4 fill-yellow-400 text-yellow-500" aria-hidden="true" />
+          <Star className="h-4 w-4 fill-brand-orange text-brand-orange" aria-hidden="true" />
           <div className="h-1.5 w-32 overflow-hidden rounded-full bg-stone-900/10 dark:bg-white/10">
             <div
               className="h-full rounded-full"
               style={{
                 width: `${Math.min(100, (star / STAR_DURATION) * 100)}%`,
-                background: "linear-gradient(90deg,#f43f5e,#facc15,#22c55e,#38bdf8,#a855f7)",
+                background: "linear-gradient(90deg,#7403F0,#F804C9,#FB8B01)",
               }}
             />
           </div>
@@ -80,7 +83,7 @@ export default function Hud({
             initial={{ opacity: 0, y: -10, scale: 0.9 }}
             animate={{ opacity: [0, 1, 1, 0], y: [-10, 0, 0, 0], scale: [0.9, 1, 1, 1] }}
             transition={{ duration: 2, times: [0, 0.12, 0.75, 1], ease: "easeOut" }}
-            className="rounded-full border border-yellow-400/70 bg-yellow-400/15 px-5 py-2 text-sm font-bold uppercase tracking-[0.3em] text-stone-900 dark:text-stone-100 sm:px-6 sm:text-base"
+            className="rounded-full border border-brand-magenta/70 bg-brand-magenta/15 px-5 py-2 text-sm font-bold uppercase tracking-[0.3em] text-stone-900 dark:text-stone-100 sm:px-6 sm:text-base"
           >
             {t("game.level")} {stage + 1}
           </m.div>

@@ -1,10 +1,13 @@
-// Colisiones de la Chispa contra fotones (recogida) y vacíos (daño + roce).
+/**
+ * Colisiones de la Chispa:
+ * - fotones → puntos + combo
+ * - superestrellas → invencibilidad
+ * - vacíos → daño (o smash si la estrella está activa) + detección de roce
+ */
 import { GAME } from "@/lib/game/config";
 import type { World } from "@/lib/game/types";
 
-// Aplica un golpe (vacío o borde): resta vida, rompe combo, activa invulnerabilidad
-// y shake; si se queda sin vidas, dispara muerte + freeze-frame.
-// Nivel que corresponde a una puntuación (los umbrales se repiten pasado el último).
+/** Nivel visual según puntuación. Tras el último umbral, repite cada `stageRepeat` pts. */
 export function stageForScore(score: number): number {
   const t = GAME.stageScores;
   const last = t.length - 1;
@@ -14,6 +17,7 @@ export function stageForScore(score: number): number {
   return i;
 }
 
+/** Si la puntuación cruza un umbral, inicia la transición radial de nivel. */
 function syncStage(w: World) {
   const next = stageForScore(w.score);
   if (next === w.stage) return;
@@ -22,6 +26,10 @@ function syncStage(w: World) {
   w.stageT = w.reducedMotion ? 1 : 0;
 }
 
+/**
+ * Golpe (vacío o borde): −1 vida, rompe combo, invulnerabilidad + shake.
+ * Sin vidas → muerte + freeze-frame.
+ */
 export function applyHit(w: World) {
   w.lives -= 1;
   w.combo = 0;
@@ -35,11 +43,12 @@ export function applyHit(w: World) {
   }
 }
 
+/** Resuelve recogidas y peligros del frame actual (muta el World in-place). */
 export function resolveCollisions(w: World) {
   const s = w.spark;
   const r = GAME.sparkRadius;
 
-  // Fotones: círculo-círculo con margen de gracia
+  // Fotones: círculo-círculo con margen de gracia (hitbox generosa).
   if (w.photons.length) {
     const reach = r + GAME.photonRadius + GAME.photonGrace;
     const reach2 = reach * reach;

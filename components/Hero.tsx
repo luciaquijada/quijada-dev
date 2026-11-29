@@ -15,7 +15,7 @@ export default function Hero() {
   // Easter egg: el rol "Game Developer" abre el Modo Juego. Es un botón real
   // (teclado y lectores de pantalla), pero se ve igual que el resto del texto.
   const eggClass =
-    "cursor-pointer rounded-sm transition-colors hover:text-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500";
+    "cursor-pointer rounded-sm transition-colors hover:text-brand-magenta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent";
 
   return (
     <section className="relative flex min-h-screen flex-col justify-center px-4 pt-20 sm:px-6 sm:pt-24" aria-labelledby="hero-heading">
@@ -117,21 +117,19 @@ export default function Hero() {
         className="pointer-events-none absolute bottom-8 left-1/2 hidden -translate-x-1/2 sm:bottom-10 md:block"
         aria-hidden="true"
       >
-        <m.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          className="flex flex-col items-center gap-2"
-        >
+        {/* CSS en vez de Framer infinito: no mantiene un ticker JS permanente */}
+        <div className="hero-scroll-hint flex flex-col items-center gap-2">
           <span className="text-xs font-medium uppercase tracking-widest text-stone-600 dark:text-stone-400">
             {t("hero.scroll")}
           </span>
           <ArrowDown className="h-4 w-4 text-stone-600 dark:text-stone-400" />
-        </m.div>
+        </div>
       </m.div>
 
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute right-0 top-0 h-[300px] w-[300px] rounded-full bg-gradient-to-br from-stone-100 to-stone-200/50 blur-3xl dark:from-stone-900 dark:to-stone-900/50 sm:h-[500px] sm:w-[500px]" />
-        <div className="absolute bottom-0 left-0 h-[200px] w-[200px] rounded-full bg-gradient-to-tr from-stone-200/30 to-transparent blur-3xl dark:from-stone-900/30 sm:h-[400px] sm:w-[400px]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        {/* Gradientes sin filter:blur (blur-3xl es caro al hacer scroll/pintar) */}
+        <div className="absolute -right-16 -top-16 h-[280px] w-[280px] rounded-full bg-[radial-gradient(circle_at_center,rgba(231,229,228,0.7),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(41,37,36,0.55),transparent_70%)] sm:h-[420px] sm:w-[420px]" />
+        <div className="absolute -bottom-10 -left-10 h-[200px] w-[200px] rounded-full bg-[radial-gradient(circle_at_center,rgba(214,211,209,0.35),transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(28,25,23,0.4),transparent_70%)] sm:h-[320px] sm:w-[320px]" />
       </div>
     </section>
   );

@@ -1,10 +1,13 @@
 "use client";
 
+/**
+ * Pantalla de resultado tras morir.
+ * `pointer-events-none` a propósito: el tap de reinicio atraviesa hasta usePulse;
+ * el botón de salir (X) queda encima y sí captura clics.
+ */
 import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
 
-// Pantalla de resultado tras morir. pointer-events-none a propósito: el tap que
-// reinicia debe atravesarla y llegar a usePulse (el botón de salir queda encima).
 export default function ResultScreen({ score, best }: { score: number; best: number }) {
   const { t } = useLanguage();
   return (

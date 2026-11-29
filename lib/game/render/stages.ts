@@ -3,7 +3,7 @@
 // Los objetos son estáticos: leer la paleta por frame no asigna memoria.
 import type { BgAnim, Palette } from "@/lib/game/types";
 
-const ACCENT = "#facc15";
+const ACCENT = "#FB8B01";
 
 type Variant = Omit<Palette, "accent" | "anim">;
 type Stage = { anim: BgAnim; light: Palette; dark: Palette };
@@ -49,6 +49,7 @@ const STAGES: Stage[] = [
   ),
 ];
 
+/** Paleta del nivel actual (cicla si el índice supera STAGES). Respeta tema claro/oscuro. */
 export function getPalette(stageIndex: number, dark: boolean): Palette {
   const s = STAGES[stageIndex % STAGES.length];
   return dark ? s.dark : s.light;

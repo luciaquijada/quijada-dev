@@ -1,11 +1,14 @@
 "use client";
 
+/**
+ * Contexto del Modo Juego.
+ * `enter()` (desde el easter egg del Hero) monta GameMode; `exit()` lo cierra.
+ * GameMode se importa en dynamic + ssr:false → coste cero en la carga del portfolio.
+ */
 import React, { createContext, useCallback, useContext, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
 
-// El juego solo se carga en cliente y solo cuando se activa el modo:
-// coste cero en la carga normal del portfolio.
 const GameMode = dynamic(() => import("@/components/game/GameMode"), { ssr: false });
 
 type GameContextValue = {

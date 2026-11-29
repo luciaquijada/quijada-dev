@@ -1,5 +1,8 @@
-// Render del Arena en canvas 2D. Función pura sobre el estado: no muta el World.
-// Coordenadas en px lógicos (el contexto ya viene escalado por devicePixelRatio).
+/**
+ * Render del Arena (canvas 2D). Puro: lee el World, no lo muta.
+ * Orden: fondo (+ wipe de nivel) → shake → vacíos → estrellas → estela →
+ * fotones → pops → Chispa. Coordenadas en px lógicos (DPR ya aplicado al ctx).
+ */
 import { GAME } from "@/lib/game/config";
 import type { Palette, VoidShard, World } from "@/lib/game/types";
 import { drawBackground } from "@/lib/game/render/background";
@@ -80,7 +83,7 @@ function drawVoid(ctx: CanvasRenderingContext2D, v: VoidShard, p: Palette, time:
     ctx.globalAlpha = 1;
   }
 
-  // Destello de roce (near-miss): borde amarillo que se desvanece
+  // Destello de roce (near-miss): borde de acento que se desvanece.
   if (v.flash > 0) {
     ctx.globalAlpha = Math.min(1, v.flash);
     ctx.lineWidth = 2.5;
@@ -154,7 +157,7 @@ export function renderWorld(ctx: CanvasRenderingContext2D, w: World, dark: boole
     }
   }
 
-  // Estela (wake amarillo que se desvanece; arcoíris con la superestrella)
+  // Estela (wake del acento de marca; arcoíris con la superestrella).
   const starOn = w.star > 0;
   const hueShift = starOn && !w.reducedMotion ? Math.floor(w.bgTime * 18) : 0;
   ctx.fillStyle = p.accent;

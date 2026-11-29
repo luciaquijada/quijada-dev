@@ -1,5 +1,14 @@
-// Parámetros base del juego. Casi todo el "feel" se afina desde aquí (días 1-4).
-// Unidades: px y px/s (la simulación trabaja en segundos; ver engine/clock.ts).
+/**
+ * Parámetros base del juego ("Chispa" / Arena).
+ * Casi todo el feel se afina desde aquí. Unidades: px y px/s;
+ * la simulación integra en segundos (ver `engine/clock.ts`).
+ *
+ * Piezas clave:
+ * - Chispa: jugador (gravedad + Pulso vertical)
+ * - Fotones: coleccionables → puntuación × combo
+ * - Vacíos: obstáculos (shard / drifter / gate)
+ * - Superestrella: invencibilidad temporal
+ */
 export const GAME = {
   // Movimiento de la Chispa
   gravity: 2200, // px/s²

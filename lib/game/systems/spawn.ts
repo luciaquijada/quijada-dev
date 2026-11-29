@@ -10,6 +10,7 @@ function makeVoid(kind: VoidKind, x: number, y: number, w: number, h: number): V
   return { kind, x, y, w, h, flash: 0, grazed: false, baseY: y, amp: 0, freq: 0, phase: 0 };
 }
 
+/** Elige tipo de vacío según nivel: 0=solo shards, 1=+drifters, 2+=gates. */
 function pickKind(stage: number): VoidKind {
   const r = Math.random();
   if (stage <= 0) return "shard";
@@ -57,8 +58,9 @@ function spawnGate(w: World, x: number): boolean {
   return true;
 }
 
+/** Spawnea fotones, superestrellas y vacíos según timers de `elapsed`. */
 export function updateSpawn(w: World) {
-  // Fotones: pequeñas tandas en un punto vertical seguro
+  // Fotones: tandas pequeñas en una banda vertical segura.
   if (w.elapsed >= w.nextPhotonAt) {
     const count = 1 + Math.floor(Math.random() * 3);
     const baseY = rand(GAME.safePad, w.height - GAME.safePad);

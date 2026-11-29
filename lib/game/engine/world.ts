@@ -99,6 +99,10 @@ export function pulse(w: World) {
   w.spark.flash = GAME.pulseFlash;
 }
 
+/**
+ * Un tick de simulación (dt fijo, normalmente 1000/120 ms).
+ * Orden: cosméticos → física Chispa → scroll/estela → spawn → colisiones.
+ */
 export function stepWorld(w: World, dtMs: number) {
   const dt = dtMs / 1000;
 

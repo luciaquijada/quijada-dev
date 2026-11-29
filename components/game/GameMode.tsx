@@ -1,5 +1,15 @@
 "use client";
 
+/**
+ * Modo Juego (easter egg del portfolio).
+ *
+ * Overlay a pantalla completa: canvas 2D + HUD React. La simulación vive en
+ * `worldRef` (mutación in-place) y avanza a 120 Hz vía `makeClock`; el render
+ * va en rAF. React solo reacciona a cambios de estado (intro / playing / dead)
+ * y a ajustes, no a cada frame.
+ *
+ * Controles: clic/toque o Espacio/↑ = Pulso. Esc o la X = salir.
+ */
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { m } from "framer-motion";
 import { Accessibility, Volume2, VolumeX, X } from "lucide-react";
@@ -14,7 +24,6 @@ import { loadBest, loadSettings, saveBest, saveSettings } from "@/lib/game/persi
 import * as sfx from "@/lib/game/audio/sfx";
 import { GAME } from "@/lib/game/config";
 import type { Status, World } from "@/lib/game/types";
-
 
 export default function GameMode({ onExit }: { onExit: () => void }) {
   const { t } = useLanguage();
@@ -35,15 +44,16 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
   const [best, setBest] = useState(0);
   const [settings, setSettings] = useState({ assist: false, muted: false });
 
+  /** Reinicia el mundo y fuerza un Pulso: el mismo gesto que mata reinicia la partida. */
   const restart = useCallback(() => {
     const next = createWorld(window.innerWidth, window.innerHeight, reducedRef.current, assistRef.current);
     worldRef.current = next;
-    // El HUD se vuelve a montar con estos valores: sin esto arrancaba la nueva partida
-    // mostrando los de la anterior (0 vidas, puntuación vieja) hasta la siguiente sincronización.
+    // Sin esto el HUD montaba la partida nueva con puntuación/vidas de la anterior.
     Object.assign(hudLatest.current, { score: 0, mult: 1, lives: next.lives, stage: 0, star: 0 });
-    pulse(next); // arranca jugando con el mismo tap que reinicia
+    pulse(next);
   }, []);
 
+  /** Un único gesto: Pulso en intro/playing; tras morir (con gracia) reinicia. */
   const doPulse = useCallback(() => {
     const w = worldRef.current;
     if (!w) return;
@@ -88,6 +98,7 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
     sfx.setMuted(next);
   }, []);
 
+  // Bucle principal: monta canvas, mundo, reloj y rAF; limpia al desmontar.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -103,13 +114,14 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
     setSettings(loaded);
     sfx.setMuted(loaded.muted);
 
-    // Resolución dinámica: si el frame time se mantiene alto (GPU/pantalla 4K justa),
-    // el canvas baja su resolución interna (hasta 55 %) y vuelve a subir si hay margen.
+    // Resolución dinámica: si el frame time se mantiene alto, baja la resolución
+    // interna del canvas (hasta 55 %) y la recupera si hay margen de rendimiento.
     let resScale = 1;
     let frameEma = 1 / 60;
     let lastResChange = 0;
     let lastDownAt = 0;
 
+    /** Ajusta tamaño CSS + buffer interno (DPR × resScale) y reescala el mundo. */
     const setSize = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
@@ -158,6 +170,7 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
         const realDt = lastNow ? Math.min((now - lastNow) / 1000, 0.25) : 0;
         lastNow = now;
 
+        // EMA del frame time → decidir si subir/bajar resScale (con histéresis).
         if (realDt > 0 && realDt < 0.1) {
           frameEma += (realDt - frameEma) * 0.08;
           if (now - lastResChange > 2000) {
@@ -173,7 +186,7 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
           }
         }
 
-        // Time-dilation en hitos de combo (desactivada con reduced-motion)
+        // Time-dilation en hitos de combo (off si prefers-reduced-motion).
         if (dilation > 0) dilation = Math.max(0, dilation - realDt);
         let scale = 1;
         if (!reducedRef.current && dilation > 0) {
@@ -332,6 +345,7 @@ export default function GameMode({ onExit }: { onExit: () => void }) {
   );
 }
 
+/** Chip de ajuste (asistencia / sonido). `data-no-pulse` evita disparar un Pulso al tocarlo. */
 function Chip({
   active,
   onClick,
@@ -351,10 +365,10 @@ function Chip({
       aria-pressed={active}
       className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium transition-colors ${
         active
-          ? "border-yellow-400 text-stone-900 dark:text-stone-100"
+          ? "border-brand-orange text-stone-900 dark:text-stone-100"
           : "border-stone-300 text-stone-500 hover:text-stone-800 dark:border-stone-700 dark:text-stone-400 dark:hover:text-stone-100"
       }`}
-      style={active ? { boxShadow: "0 0 0 1px rgba(250,204,21,0.4)" } : undefined}
+      style={active ? { boxShadow: "0 0 0 1px rgba(251,139,1,0.4)" } : undefined}
     >
       {children}
       {label}

@@ -60,12 +60,13 @@ export default function CustomCursor() {
       };
     }
 
-    const mouse = { x: 0, y: 0 };
+    const mouse = { x: -100, y: -100 };
     let visible = false;
     let hovering = false;
     let overText = false;
     let pressed = false;
     let rafId = 0;
+    let needsHitTest = false;
 
     const applyVisibility = () => {
       const show = visible && !overText;
@@ -79,33 +80,50 @@ export default function CustomCursor() {
       dot.classList.toggle("is-pressed", isPressed);
     };
 
+    // Un solo rAF: posición + hit-test (evita closest() en cada mouseover).
     const render = () => {
       rafId = 0;
       dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
+
+      if (!needsHitTest) return;
+      needsHitTest = false;
+
+      const el = document.elementFromPoint(mouse.x, mouse.y);
+      if (!(el instanceof Element)) {
+        overText = false;
+        hovering = false;
+        applyVisibility();
+        applyStateClasses();
+        return;
+      }
+
+      const nextOverText = Boolean(el.closest(TEXT_SELECTOR));
+      const nextHovering =
+        !nextOverText && Boolean(el.closest(INTERACTIVE_SELECTOR));
+
+      if (nextOverText !== overText || nextHovering !== hovering) {
+        overText = nextOverText;
+        hovering = nextHovering;
+        applyVisibility();
+        applyStateClasses();
+      }
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(render);
     };
 
     const handleMouseMove = (event: MouseEvent) => {
       mouse.x = event.clientX;
       mouse.y = event.clientY;
+      needsHitTest = true;
 
       if (!visible) {
         visible = true;
         applyVisibility();
       }
 
-      if (!rafId) {
-        rafId = requestAnimationFrame(render);
-      }
-    };
-
-    const handleMouseOver = (event: MouseEvent) => {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      overText = Boolean(target.closest(TEXT_SELECTOR));
-      hovering = !overText && Boolean(target.closest(INTERACTIVE_SELECTOR));
-      applyVisibility();
-      applyStateClasses();
+      schedule();
     };
 
     const handleMouseDown = () => {
@@ -132,7 +150,6 @@ export default function CustomCursor() {
     };
 
     document.addEventListener("mousemove", handleMouseMove, { passive: true });
-    document.addEventListener("mouseover", handleMouseOver);
     document.addEventListener("mousedown", handleMouseDown);
     document.addEventListener("mouseup", handleMouseUp);
     document.addEventListener("mouseenter", handleMouseEnter);
@@ -142,7 +159,6 @@ export default function CustomCursor() {
       document.documentElement.classList.remove("has-custom-cursor");
       cancelAnimationFrame(rafId);
       document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("mouseover", handleMouseOver);
       document.removeEventListener("mousedown", handleMouseDown);
       document.removeEventListener("mouseup", handleMouseUp);
       document.removeEventListener("mouseenter", handleMouseEnter);
