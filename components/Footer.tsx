@@ -35,15 +35,25 @@ export default function Footer() {
           <p className="mx-auto mb-10 max-w-xl text-lg text-stone-600 dark:text-stone-300">
             {t("footer.subtitle")}
           </p>
-          <m.a
-            href="mailto:lquijadagordo17@gmail.com"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-stone-900 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-stone-800 hover:shadow-xl hover:shadow-stone-900/20 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
-          >
-            {t("footer.cta")}
-            <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
-          </m.a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <m.a
+              href="mailto:lquijadagordo17@gmail.com"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-stone-900 px-8 py-4 text-lg font-medium text-white transition-all hover:bg-stone-800 hover:shadow-xl hover:shadow-stone-900/20 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200"
+            >
+              {t("footer.cta")}
+              <ArrowUpRight className="h-5 w-5" aria-hidden="true" />
+            </m.a>
+            <a
+              href="/cv/lucia-quijada-cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center rounded-full border border-stone-400 bg-white px-8 py-4 text-lg font-medium text-stone-900 transition-all hover:border-stone-500 hover:shadow-lg hover:shadow-stone-900/5 dark:border-stone-600 dark:bg-black dark:text-stone-100 dark:hover:border-stone-500"
+            >
+              {t("footer.cv")}
+            </a>
+          </div>
         </m.div>
 
         <m.div

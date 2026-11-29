@@ -1,10 +1,10 @@
 # Quijada Dev - Personal Portfolio
 
-A modern, responsive personal portfolio website built with Next.js 14, featuring smooth animations, dark/light theme support, and a custom cursor effect.
+A modern, responsive personal portfolio website built with Next.js 15, featuring smooth animations, dark/light theme support, and a custom cursor effect.
 
 ## ✨ Features
 
-- **Modern Stack**: Built with Next.js 14, React 18, and TypeScript
+- **Modern Stack**: Built with Next.js 15, React 18, and TypeScript
 - **Responsive Design**: Fully responsive layout that works on all devices
 - **Dark/Light Mode**: Theme toggle with system preference support using next-themes
 - **Smooth Animations**: Powered by Framer Motion for fluid transitions and effects
@@ -73,7 +73,7 @@ quijada-dev/
 
 ## 🛠️ Built With
 
-- [Next.js 14](https://nextjs.org/) - React framework for production
+- [Next.js 15](https://nextjs.org/) - React framework for production
 - [React 18](https://react.dev/) - JavaScript library for building user interfaces
 - [TypeScript](https://www.typescriptlang.org/) - Typed superset of JavaScript
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework

@@ -61,15 +61,16 @@ const es = {
   // Hero
   "hero.greeting": "Hola, soy",
   "hero.roles.fullstack": "Desarrolladora Frontend",
-  "hero.roles.webMobile": "Apps Web y Móvil",
-  "hero.roles.game": "Desarrolladora de Juegos",
+  "hero.roles.webMobile": "Vue.js · TypeScript · APIs",
+  "hero.roles.game": "IA aplicada al desarrollo",
   "hero.roles.mobileSecondary": "Web y móvil",
   "hero.roles.mobileGame": "Juegos",
-  "hero.description.mobile": "Más de 2 años creando soluciones digitales centradas en la eficiencia y una gran experiencia de usuario.",
+  "hero.description.mobile": "Frontend Developer con experiencia en Vue.js, TypeScript e integración de APIs.",
   "hero.description.desktop":
-    "Especializada en crear sitios web y aplicaciones móviles. Tengo 2 años de experiencia diseñando, desarrollando y optimizando soluciones digitales enfocadas en eficiencia, escalabilidad y experiencia de usuario. Me apasiona programar y resolver problemas, y busco aportar a un equipo de alto rendimiento, impulsando proyectos tecnológicos innovadores y con impacto.",
+    "Desarrolladora frontend especializada en construir interfaces web modernas, accesibles y eficientes con Vue.js y TypeScript. Tengo experiencia optimizando aplicaciones e integrando APIs para convertir ideas en productos digitales funcionales, y continúo creciendo en desarrollo multiplataforma e inteligencia artificial aplicada.",
   "hero.cta.projects": "Proyectos",
   "hero.cta.contact": "Contacto",
+  "hero.cta.cv": "Descargar CV",
   "hero.scroll": "Scroll",
 
   // About
@@ -77,11 +78,38 @@ const es = {
   "about.p1":
     "Hola, soy Lucía Quijada, desarrolladora frontend y de aplicaciones web/móviles. Actualmente aplico mi visión en Bisite Research Group, explorando cómo la tecnología puede mejorar la forma en que aprendemos y nos comunicamos. Siempre me ha fascinado cómo una sola línea de código puede cambiar por completo la interacción, transformando ideas en experiencias que funcionan bien y se ven aún mejor.",
   "about.p2":
-    "Lo que define mi perfil es la mezcla de habilidades técnicas y humanidades: mientras desarrollo, también estudio Psicología. Busco un equilibrio entre mi lado organizado —estructurar trabajo y lógica— y el lado creativo que necesita espacio para la improvisación visual. Estoy convencida de que entender a las personas es tan importante como entender un buen sistema.",
+    "Lo que define mi perfil es la mezcla de criterio técnico y sensibilidad creativa. Busco un equilibrio entre mi lado organizado —estructurar trabajo y lógica— y el lado creativo que necesita espacio para la improvisación visual. Estoy convencida de que entender a las personas es tan importante como entender un buen sistema.",
   "about.p3":
-    "Soy naturalmente curiosa y me apasiona combinar creatividad y tecnología para construir productos con sentido que conecten de verdad con las personas.",
+    "Soy naturalmente curiosa y me apasiona combinar creatividad y tecnología para construir productos con sentido que conecten de verdad con las personas. También disfruto convertir una idea en diseño web y en identidad visual, creando propuestas de interfaces y logos coherentes con cada proyecto.",
   "about.technologies": "Tecnologías",
+  "about.skillsHint": "Consulta las tecnologías por nivel justo debajo para ver en qué stack aporto más valor.",
   "about.timelineTitle": "Experiencia",
+
+  // Skills
+  "skills.title": "Stack técnico por nivel",
+  "skills.subtitle":
+    "Resumen de tecnologías y herramientas que uso actualmente, priorizadas por nivel de dominio y experiencia aplicada.",
+  "skills.level.advanced": "Nivel avanzado",
+  "skills.level.intermediate": "Nivel intermedio",
+  "skills.level.basicIntermediate": "Nivel básico-intermedio",
+  "skills.level.basic": "Nivel básico",
+
+  // Impact
+  "impact.title": "Experiencia destacada",
+  "impact.subtitle":
+    "Áreas donde he generado impacto técnico y de producto en proyectos reales.",
+  "impact.h1.title": "Interfaces responsive con foco en usabilidad",
+  "impact.h1.desc":
+    "Diseño y desarrollo de interfaces claras y consistentes, adaptadas a distintos dispositivos y orientadas a una experiencia de usuario fluida.",
+  "impact.h2.title": "Integración de APIs para ampliar producto",
+  "impact.h2.desc":
+    "Conecto frontends con servicios externos e internos para habilitar nuevas funcionalidades y mejorar los flujos de trabajo.",
+  "impact.h3.title": "Calidad visual y mantenibilidad",
+  "impact.h3.desc":
+    "Aplico criterios de consistencia visual y estructura de código para facilitar evolución del producto y trabajo en equipo.",
+  "impact.h4.title": "Exploración en IA y dataspaces",
+  "impact.h4.desc":
+    "Participo en iniciativas orientadas a IA aplicada y espacios de datos, evaluando su impacto en soluciones web prácticas.",
 
   // Timeline items
   "timeline.frontend.title": "Desarrolladora Frontend",
@@ -112,6 +140,39 @@ const es = {
   "projects.sharks.tag.local": "Local-first",
   "projects.sharks.tag.vault": "Bóveda cifrada AES-256",
   "projects.sharks.visit": "Ver proyecto",
+  "projects.frontendApis.name": "Frontend con APIs",
+  "projects.frontendApis.category": "Vue.js + TypeScript",
+  "projects.frontendApis.description.mobile":
+    "Interfaz frontend centrada en rendimiento, tipado sólido e integración de servicios REST.",
+  "projects.frontendApis.description.desktop":
+    "Proyecto frontend orientado a escalabilidad y mantenibilidad, con arquitectura modular, consumo de APIs REST y una base sólida en TypeScript para reducir errores en desarrollo.",
+  "projects.frontendApis.tag.vue": "Vue.js",
+  "projects.frontendApis.tag.typescript": "TypeScript",
+  "projects.frontendApis.tag.api": "Integración APIs",
+  "projects.frontendApis.tag.responsive": "Diseño responsive",
+  "projects.frontendApis.visit": "Ver repositorio",
+  "projects.fgusalWeb.name": "Web institucional FGUSAL",
+  "projects.fgusalWeb.category": "Laravel + Bootstrap",
+  "projects.fgusalWeb.description.mobile":
+    "Desarrollo y mejora de páginas institucionales manteniendo coherencia visual y calidad técnica.",
+  "projects.fgusalWeb.description.desktop":
+    "Implementación de mejoras en páginas web institucionales con Laravel y Bootstrap, cuidando estructura visual, mantenibilidad y consistencia con la identidad corporativa.",
+  "projects.fgusalWeb.tag.laravel": "Laravel",
+  "projects.fgusalWeb.tag.bootstrap": "Bootstrap",
+  "projects.fgusalWeb.tag.ui": "Consistencia UI",
+  "projects.fgusalWeb.tag.performance": "Optimización",
+  "projects.fgusalWeb.visit": "Ver perfil",
+  "projects.mobileLab.name": "Mobile Lab",
+  "projects.mobileLab.category": "React Native + Supabase",
+  "projects.mobileLab.description.mobile":
+    "Exploración de producto móvil con foco en UX y arquitectura lista para evolucionar.",
+  "projects.mobileLab.description.desktop":
+    "Laboratorio de desarrollo móvil orientado a validar ideas rápidas con React Native y Supabase, iterando en experiencia de usuario y velocidad de entrega.",
+  "projects.mobileLab.tag.reactnative": "React Native",
+  "projects.mobileLab.tag.supabase": "Supabase",
+  "projects.mobileLab.tag.ux": "UX",
+  "projects.mobileLab.tag.experimentation": "Experimentación",
+  "projects.mobileLab.visit": "Ver repositorio",
 
   // Footer
   "footer.title.line1": "¿Tienes un proyecto",
@@ -119,8 +180,24 @@ const es = {
   "footer.subtitle":
     "Siempre estoy abierta a nuevas oportunidades y colaboraciones interesantes. Escríbeme sin problema.",
   "footer.cta": "Hablemos",
+  "footer.cv": "Descargar CV",
   "footer.rights": "Todos los derechos reservados.",
-  "footer.location": "Salamanca, España",
+  "footer.location": "Extremadura, España",
+
+  // Education & Languages
+  "education.title": "Educación e idiomas",
+  "education.block": "Formación",
+  "education.ed1.name": "Desarrollo de Aplicaciones Multiplataforma",
+  "education.ed1.meta": "Colegio Santísima Trinidad · 2021 - 2023",
+  "education.ed2.name": "Bachillerato en Ciencias Tecnológicas",
+  "education.ed2.meta": "I.E.S Gabriel y Galán · 2019 - 2021",
+  "languages.title": "Idiomas",
+  "languages.es.name": "Español",
+  "languages.es.level": "Nativo",
+  "languages.en.name": "Inglés",
+  "languages.en.level": "Bueno",
+  "languages.fr.name": "Francés",
+  "languages.fr.level": "Bueno",
 
   // Game (Modo Juego)
   "game.toggle.enter": "Modo Juego",
@@ -193,15 +270,16 @@ const en: Record<TranslationKey, string> = {
   // Hero
   "hero.greeting": "Hi, I'm",
   "hero.roles.fullstack": "Frontend Developer",
-  "hero.roles.webMobile": "Web & Mobile Apps",
-  "hero.roles.game": "Game Developer",
+  "hero.roles.webMobile": "Vue.js · TypeScript · APIs",
+  "hero.roles.game": "Applied AI in development",
   "hero.roles.mobileSecondary": "Web & Mobile",
   "hero.roles.mobileGame": "Games",
-  "hero.description.mobile": "2+ years building digital solutions focused on efficiency and great user experience.",
+  "hero.description.mobile": "Frontend Developer with hands-on experience in Vue.js, TypeScript and API integrations.",
   "hero.description.desktop":
-    "Specialized in building websites and mobile applications. I have 2 years of experience designing, developing, and optimizing digital solutions focused on efficiency, scalability, and user experience. I'm passionate about programming and problem-solving, and I aim to contribute to a high-performance team, driving innovative and impactful technology projects.",
+    "Frontend developer specialized in building modern, accessible, and efficient web interfaces with Vue.js and TypeScript. I have experience optimizing applications and integrating APIs to turn ideas into functional digital products, while continuing to grow in multiplatform development and applied AI.",
   "hero.cta.projects": "Projects",
   "hero.cta.contact": "Contact",
+  "hero.cta.cv": "Download CV",
   "hero.scroll": "Scroll",
 
   // About
@@ -209,11 +287,38 @@ const en: Record<TranslationKey, string> = {
   "about.p1":
     "Hi, I'm Lucía Quijada, a frontend and web/mobile application developer. I currently apply my vision at the Bisite Research Group, exploring how technology can improve the way we learn and communicate. I've always been fascinated by how a single line of code can completely change the user interaction, transforming ideas into experiences that work well and look even better.",
   "about.p2":
-    "What defines my profile is the blend of technical skills and the humanities: while developing, I'm also studying Psychology. I strive for a balance between the organized side of me—structuring work and logic—and the creative side that needs space for visual improvisation. I'm convinced that understanding people is just as important as understanding a good system.",
+    "What defines my profile is the blend of technical judgment and creative sensitivity. I strive for a balance between the organized side of me—structuring work and logic—and the creative side that needs space for visual improvisation. I'm convinced that understanding people is just as important as understanding a good system.",
   "about.p3":
-    "I'm naturally curious and passionate about combining creativity and technology to build meaningful products that truly connect with people.",
+    "I'm naturally curious and passionate about combining creativity and technology to build meaningful products that truly connect with people. I also enjoy turning an idea into web design and visual identity, creating interface and logo proposals aligned with each project.",
   "about.technologies": "Technologies",
+  "about.skillsHint": "Check the technology levels below to quickly see where I can deliver the most value.",
   "about.timelineTitle": "Experience",
+
+  // Skills
+  "skills.title": "Technical stack by level",
+  "skills.subtitle":
+    "Overview of the technologies and tools I currently use, prioritized by proficiency and real-world experience.",
+  "skills.level.advanced": "Advanced",
+  "skills.level.intermediate": "Intermediate",
+  "skills.level.basicIntermediate": "Basic-intermediate",
+  "skills.level.basic": "Basic",
+
+  // Impact
+  "impact.title": "Highlighted experience",
+  "impact.subtitle":
+    "Areas where I have delivered technical and product impact in real projects.",
+  "impact.h1.title": "Responsive interfaces with usability focus",
+  "impact.h1.desc":
+    "I design and build clear, consistent interfaces adapted to different devices and aimed at smooth user journeys.",
+  "impact.h2.title": "API integration to extend product capabilities",
+  "impact.h2.desc":
+    "I connect frontends with internal and external services to unlock new features and improve workflows.",
+  "impact.h3.title": "Visual quality and maintainability",
+  "impact.h3.desc":
+    "I apply visual consistency and clean code structure standards that make products easier to evolve in teams.",
+  "impact.h4.title": "Applied AI and dataspaces exploration",
+  "impact.h4.desc":
+    "I contribute to initiatives around applied AI and dataspaces, assessing their value in practical web solutions.",
 
   // Timeline items
   "timeline.frontend.title": "Frontend Developer",
@@ -244,14 +349,63 @@ const en: Record<TranslationKey, string> = {
   "projects.sharks.tag.local": "Local-first",
   "projects.sharks.tag.vault": "AES-256 encrypted vault",
   "projects.sharks.visit": "View project",
+  "projects.frontendApis.name": "Frontend with APIs",
+  "projects.frontendApis.category": "Vue.js + TypeScript",
+  "projects.frontendApis.description.mobile":
+    "Frontend interface focused on performance, strong typing, and REST service integration.",
+  "projects.frontendApis.description.desktop":
+    "Frontend project designed for scalability and maintainability, with modular architecture, REST API consumption, and a robust TypeScript foundation to reduce development errors.",
+  "projects.frontendApis.tag.vue": "Vue.js",
+  "projects.frontendApis.tag.typescript": "TypeScript",
+  "projects.frontendApis.tag.api": "API integration",
+  "projects.frontendApis.tag.responsive": "Responsive design",
+  "projects.frontendApis.visit": "View repository",
+  "projects.fgusalWeb.name": "FGUSAL institutional web",
+  "projects.fgusalWeb.category": "Laravel + Bootstrap",
+  "projects.fgusalWeb.description.mobile":
+    "Development and enhancement of institutional pages with visual consistency and technical quality.",
+  "projects.fgusalWeb.description.desktop":
+    "Implemented improvements for institutional websites with Laravel and Bootstrap, ensuring visual structure, maintainability, and consistency with corporate identity.",
+  "projects.fgusalWeb.tag.laravel": "Laravel",
+  "projects.fgusalWeb.tag.bootstrap": "Bootstrap",
+  "projects.fgusalWeb.tag.ui": "UI consistency",
+  "projects.fgusalWeb.tag.performance": "Optimization",
+  "projects.fgusalWeb.visit": "View profile",
+  "projects.mobileLab.name": "Mobile Lab",
+  "projects.mobileLab.category": "React Native + Supabase",
+  "projects.mobileLab.description.mobile":
+    "Mobile product exploration focused on UX and architecture ready to grow.",
+  "projects.mobileLab.description.desktop":
+    "Mobile development lab to validate ideas quickly with React Native and Supabase, iterating on user experience and delivery speed.",
+  "projects.mobileLab.tag.reactnative": "React Native",
+  "projects.mobileLab.tag.supabase": "Supabase",
+  "projects.mobileLab.tag.ux": "UX",
+  "projects.mobileLab.tag.experimentation": "Experimentation",
+  "projects.mobileLab.visit": "View repository",
 
   // Footer
   "footer.title.line1": "Have a project",
   "footer.title.line2": "in mind?",
   "footer.subtitle": "I'm always open to new opportunities and interesting collaborations. Feel free to reach out.",
   "footer.cta": "Let's talk",
+  "footer.cv": "Download CV",
   "footer.rights": "All rights reserved.",
   "footer.location": "Extremadura, Spain",
+
+  // Education & Languages
+  "education.title": "Education & languages",
+  "education.block": "Education",
+  "education.ed1.name": "Multiplatform Application Development",
+  "education.ed1.meta": "Colegio Santísima Trinidad · 2021 - 2023",
+  "education.ed2.name": "High School in Technological Sciences",
+  "education.ed2.meta": "I.E.S Gabriel y Galán · 2019 - 2021",
+  "languages.title": "Languages",
+  "languages.es.name": "Spanish",
+  "languages.es.level": "Native",
+  "languages.en.name": "English",
+  "languages.en.level": "Good",
+  "languages.fr.name": "French",
+  "languages.fr.level": "Good",
 
   // Game (Game Mode)
   "game.toggle.enter": "Game Mode",

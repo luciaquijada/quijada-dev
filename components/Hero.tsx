@@ -100,10 +100,12 @@ export default function Hero() {
             <ArrowDown className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
-            href="#contact"
+            href="/cv/lucia-quijada-cv.pdf"
             className="inline-flex min-h-11 items-center rounded-full border border-stone-400 bg-white px-5 py-2.5 text-sm font-medium text-stone-900 transition-all hover:border-stone-500 hover:shadow-lg hover:shadow-stone-900/5 dark:border-stone-600 dark:bg-black dark:text-stone-100 dark:hover:border-stone-500 sm:px-8 sm:py-4 sm:text-base"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            {t("hero.cta.contact")}
+            {t("hero.cta.cv")}
           </a>
         </m.div>
       </div>

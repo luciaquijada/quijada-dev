@@ -68,7 +68,10 @@ body {
 
 #main-content,
 #about,
+#skills,
+#impact,
 #projects,
+#education,
 #contact,
 #top {
   scroll-margin-top: 6rem;

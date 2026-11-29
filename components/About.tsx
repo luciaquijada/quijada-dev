@@ -3,21 +3,6 @@
 import { m } from "framer-motion";
 import { useLanguage } from "@/components/LanguageProvider";
 
-const skills = [
-  "HTML",
-  "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Python",
-  "Astro",
-  "React",
-  "Notion",
-  "CSS",
-  "Git",
-  "JavaScript",
-  "Unity",
-];
-
 export default function About() {
   const { t } = useLanguage();
 
@@ -74,29 +59,7 @@ export default function About() {
               {t("about.p3")}
             </p>
 
-            <div className="pt-4">
-              <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-stone-600 dark:text-stone-400">
-                {t("about.technologies")}
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {skills.map((skill, index) => (
-                  <m.li
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{
-                      duration: 0.4,
-                      delay: index * 0.05,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="hover-badge cursor-default rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 shadow-sm dark:border-stone-700 dark:bg-black dark:text-stone-200 dark:hover:bg-stone-900"
-                  >
-                    {skill}
-                  </m.li>
-                ))}
-              </ul>
-            </div>
+            <p className="text-sm font-medium text-stone-600 dark:text-stone-400">{t("about.skillsHint")}</p>
           </m.div>
 
           <m.div

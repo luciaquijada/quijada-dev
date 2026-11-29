@@ -11,12 +11,14 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Lucía Quijada | Frontend Developer",
   description:
-    "Frontend Developer apasionada por crear experiencias digitales modernas, accesibles y con una atención al detalle excepcional.",
+    "Frontend Developer especializada en Vue.js y TypeScript, con experiencia en creación de interfaces web e integración de APIs.",
   keywords: [
     "Frontend Developer",
     "React",
     "Next.js",
+    "Vue.js",
     "TypeScript",
+    "APIs REST",
     "Portfolio",
   ],
   authors: [{ name: "Lucía Quijada" }],
